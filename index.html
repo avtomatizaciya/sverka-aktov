@@ -1,0 +1,131 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сверка актов - акт контрагента из PDF, скана или фото сверяется за минуты</title>
+<meta name="description" content="Программа для Windows и обработка 1С: читает акт сверки контрагента из PDF, скана, фото или Excel, сравнивает с вашим построчно и готовит письмо о расхождениях. Работает без интернета.">
+<link rel="icon" href="sverka.ico">
+<style>
+:root{--bg:#fff;--soft:#f6f9fc;--ink:#0a2540;--ink2:#425466;--mut:#6b7c93;--line:#e3e8ee;--a:#635bff;--ok:#0e9f6e;--bad:#e5484d;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter","Helvetica Neue",Arial,system-ui,sans-serif}
+a{color:var(--a)}.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;gap:16px;height:60px}
+header a{text-decoration:none;color:var(--ink2);font-size:15px}header .logo{font-weight:700;color:var(--ink);margin-right:auto}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.12;letter-spacing:-.02em;margin:48px 0 14px}
+.lead{font-size:19px;color:var(--ink2);max-width:720px;margin:0 0 26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 16px/1 inherit;text-decoration:none;border-radius:999px;padding:15px 26px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.btn.p{background:var(--ink);color:#fff;border-color:var(--ink)}.btn:disabled{opacity:.5;cursor:wait}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.note{color:var(--mut);font-size:14px}
+section{padding:44px 0;border-top:1px solid var(--line)}h2{font-size:28px;letter-spacing:-.01em;margin:0 0 18px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.c{background:var(--soft);border-radius:14px;padding:20px}
+.c h3{margin:0 0 6px;font-size:17px}.c p{margin:0;color:var(--ink2);font-size:15px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:16px}.shots img{width:100%;border:1px solid var(--line);border-radius:12px}
+.buy{display:grid;grid-template-columns:1fr 1.25fr;gap:28px;align-items:start}
+.price{font-size:40px;font-weight:700;letter-spacing:-.02em}.price small{font-size:16px;color:var(--mut);font-weight:500}
+form{background:var(--soft);border-radius:16px;padding:22px;display:grid;gap:12px}
+label{display:grid;gap:5px;font-size:14px;color:var(--ink2)}
+input[type=text],input[type=email]{font:16px inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%}
+input.code{font-family:ui-monospace,Consolas,monospace;letter-spacing:.02em}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px}.chk input{margin-top:3px}
+.msg{font-size:15px;min-height:1em}.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.done{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:16px;padding:22px;margin:24px 0}
+ol li{margin:4px 0}footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);font-size:14px}
+@media (max-width:760px){.g3,.shots,.buy{grid-template-columns:1fr}.btn{width:100%}}
+</style></head><body>
+<header><div class="wrap"><a class="logo" href="../">Автоматизация и дашборды</a><a href="../programmy/">Программы</a><a href="#kupit">Купить</a></div></header>
+<main class="wrap">
+<div id="paid" class="done" hidden><h2 style="margin-top:0">Оплата прошла</h2><p id="paidmsg">Готовим лицензию, это занимает несколько секунд...</p></div>
+
+<h1>Сверка актов</h1>
+<p class="lead">Контрагент прислал акт сверки сканом или фотографией. Программа сама читает оба акта, сравнивает их построчно и показывает, что не сошлось: документ есть только у одной стороны, другая сумма или дата, разное сальдо. По расхождениям готовит черновик письма контрагенту.</p>
+<div class="row"><a class="btn p" href="#kupit">Купить, 10 000 ₽</a><a class="btn" href="https://github.com/avtomatizaciya/sverka-aktov/releases/latest/download/Sverka-Aktov-Setup.exe">Скачать установщик</a></div>
+<p class="note">Windows 10 и 11, 64 бит, файл около 240 МБ, права администратора не нужны. Программа работает после активации лицензией на ваш компьютер: скачать и установить можно заранее, при первом запуске она покажет код компьютера для покупки. Windows может предупредить, что издатель неизвестен: программа новая.</p>
+
+<section><h2>Что умеет</h2><div class="g3">
+<div class="c"><h3>Читает любой акт</h3><p>PDF, сканы и фото, Excel, CSV и XML. Текст со сканов распознаёт сама, прямо на компьютере.</p></div>
+<div class="c"><h3>Сравнивает построчно</h3><p>По номеру, дате и сумме документа, отдельно проверяет начальное и конечное сальдо.</p></div>
+<div class="c"><h3>Готовит письмо</h3><p>Черновик письма контрагенту с конкретными расхождениями. Сама ничего не отправляет.</p></div>
+<div class="c"><h3>Свой и чужой акт</h3><p>По ИНН организации понимает, где ваш акт, а где акт контрагента.</p></div>
+<div class="c"><h3>Обработка для 1С</h3><p>В комплекте внешняя обработка: проверенный акт сверяется с данными учёта прямо в базе. Проводки не меняет.</p></div>
+<div class="c"><h3>Файлы не уходят наружу</h3><p>Сверка работает без интернета. История сверок хранится на компьютере.</p></div>
+</div></section>
+
+<section><h2>Как выглядит</h2><div class="shots"><img src="1.png" alt="Оба акта прочитаны из PDF: период, контрагент, строки и проверка сумм" loading="lazy"><img src="2.png" alt="Результат сверки: совпавшие строки и расхождение по дате" loading="lazy"></div>
+<p class="note">Снимки на вымышленных актах. Подробно - в <a href="https://github.com/avtomatizaciya/sverka-aktov/releases/latest/download/Sverka-Aktov-Instrukciya.pdf">инструкции</a>.</p></section>
+
+<section id="kupit"><h2>Купить</h2><div class="buy">
+<div><div class="price">10 000 ₽ <small>за один компьютер, один раз</small></div>
+<p>Лицензия бессрочная, обновления включены.</p>
+<ol><li><a href="https://github.com/avtomatizaciya/sverka-aktov/releases/latest/download/Sverka-Aktov-Setup.exe">Скачайте</a> и установите программу. При первом запуске откроется окно активации с кодом компьютера - нажмите «Скопировать».</li>
+<li>Вставьте код в форму и оплатите картой или через СБП. Чек придёт на почту.</li>
+<li>Скачайте файл лицензии на этой странице и в окне активации нажмите «Загрузить файл лицензии».</li></ol>
+<p class="note">Сначала посмотрите <a href="https://github.com/avtomatizaciya/sverka-aktov/releases/latest/download/Sverka-Aktov-Instrukciya.pdf">инструкцию</a> и снимки: так видно, подойдёт ли программа под ваши акты.</p></div>
+<form id="f" novalidate>
+<label>Код компьютера (32 знака, из окна активации)<input class="code" type="text" id="code" maxlength="40" autocomplete="off" spellcheck="false" placeholder="например 0123456789abcdef0123456789abcdef"></label>
+<label>Почта для чека<input type="email" id="email" maxlength="200" autocomplete="email"></label>
+<label>На кого оформить (организация или ФИО, необязательно)<input type="text" id="who" maxlength="200"></label>
+<label>ИНН (необязательно)<input type="text" id="inn" maxlength="12" inputmode="numeric"></label>
+<div class="chk"><input type="checkbox" id="agree"><label for="agree" style="display:inline">Принимаю <a href="oferta/" target="_blank">условия лицензии</a> и согласен на обработку почты и кода компьютера для выдачи лицензии и чека</label></div>
+<button class="btn p" id="pay" type="submit">Оплатить 10 000 ₽</button>
+<div class="msg" id="msg"></div>
+<p class="note" id="alt" hidden>Онлайн-оплата подключается. Пока можно купить через сообщение: <a id="tg" href="https://t.me/pyankov_vv" target="_blank" rel="noopener">написать в Telegram</a>, код компьютера подставится в текст.</p>
+</form></div></section>
+</main>
+<footer><div class="wrap">Индивидуальный предприниматель Пьяньков Валерий Владимирович · ИНН 503013006986 · <a href="oferta/">Условия лицензии</a> · <a href="https://t.me/pyankov_vv" rel="noopener">Telegram</a></div></footer>
+<script>
+'use strict';
+const API = 'https://prodazha-programm.valeraslim86.workers.dev', PRODUCT = 'sverka', TG = 'https://t.me/pyankov_vv';
+const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.search);
+const okCode = (s) => /^[0-9a-f]{32}$/.test(s);
+const code0 = (q.get('code') || q.get('Shp_code') || '').trim().toLowerCase();
+if (okCode(code0)) { $('code').value = code0; if (!q.get('oplata')) location.hash = 'kupit'; }   // пришли из программы - сразу к покупке
+function tgLink() {
+  const c = $('code').value.trim();
+  $('tg').href = TG + '?text=' + encodeURIComponent('Здравствуйте! Хочу купить «Сверку актов». Код компьютера: ' + (c || '...'));
+}
+$('code').addEventListener('input', tgLink); tgLink();
+
+fetch(API + '/').then((r) => r.json()).then((s) => { if (s.test && q.get('test') !== '1') { $('alt').hidden = false; $('pay').disabled = true; } })
+  .catch(() => { $('alt').hidden = false; });
+
+$('f').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const m = $('msg'); m.className = 'msg'; m.textContent = '';
+  const d = { product: PRODUCT, code: $('code').value.trim().toLowerCase(), email: $('email').value.trim(),
+              who: $('who').value.trim(), inn: $('inn').value.trim(), agree: $('agree').checked };
+  if (!okCode(d.code)) { m.className = 'msg bad'; m.textContent = 'Код компьютера - 32 знака из окна активации программы, кнопка «Скопировать».'; return; }
+  if (!d.agree) { m.className = 'msg bad'; m.textContent = 'Отметьте согласие с условиями лицензии.'; return; }
+  $('pay').disabled = true; m.textContent = 'Переходим к оплате...';
+  try {
+    const r = await fetch(API + '/order', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || 'Не получилось');
+    const form = document.createElement('form'); form.method = 'POST'; form.action = j.action; form.acceptCharset = 'UTF-8';
+    for (const [k, v] of Object.entries(j.fields)) { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; form.appendChild(i); }
+    document.body.appendChild(form); form.submit();
+  } catch (err) {
+    m.className = 'msg bad'; m.textContent = err.message + '. Можно купить через сообщение в Telegram.'; $('alt').hidden = false; $('pay').disabled = false;
+  }
+});
+
+// возврат из Робокассы: забираем лицензию по коду компьютера
+if (q.get('oplata') === 'ok' && okCode(code0)) {
+  $('paid').hidden = false; $('paid').scrollIntoView();
+  let n = 0;
+  const tick = async () => {
+    try {
+      const j = await (await fetch(`${API}/license?product=${PRODUCT}&code=${code0}`)).json();
+      if (j.ready) {
+        $('paidmsg').innerHTML = `Лицензия ${j.number} готова. <a class="btn p" href="${API}/license?product=${PRODUCT}&code=${code0}&file=1">Скачать файл лицензии</a><br><br>`
+          + 'В окне активации программы нажмите «Загрузить файл лицензии» и выберите этот файл. Файл можно скачать с этой страницы ещё раз по той же ссылке.';
+        return;
+      }
+    } catch (e) {}
+    if (++n < 30) setTimeout(tick, 2000);
+    else $('paidmsg').innerHTML = 'Оплата получена, но лицензия ещё не готова. Обновите страницу через минуту или <a href="' + $('tg').href + '">напишите в Telegram</a>.';
+  };
+  tick();
+} else if (q.get('oplata') === 'fail') {
+  $('msg').className = 'msg bad'; $('msg').textContent = 'Оплата не прошла или отменена. Можно попробовать ещё раз.';
+  location.hash = 'kupit';
+}
+</script>
+</body></html>
