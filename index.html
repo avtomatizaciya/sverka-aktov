@@ -74,9 +74,11 @@ ol li{margin:4px 0}footer{border-top:1px solid var(--line);padding:26px 0;color:
 'use strict';
 const API = 'https://prodazha-programm.valeraslim86.workers.dev', PRODUCT = 'sverka', TG = 'https://t.me/pyankov_vv';
 const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.search);
+// Робокасса возвращает на адрес без параметров: оплату узнаём по InvId и подписи; адрес возврата на магазин один
+const back = q.has('InvId') && q.has('SignatureValue') ? 'ok' : q.get('oplata');
 const okCode = (s) => /^[0-9a-f]{32}$/.test(s);
 const code0 = (q.get('code') || q.get('Shp_code') || '').trim().toLowerCase();
-if (okCode(code0)) { $('code').value = code0; if (!q.get('oplata')) location.hash = 'kupit'; }   // пришли из программы - сразу к покупке
+if (okCode(code0)) { $('code').value = code0; if (!back) location.hash = 'kupit'; }   // пришли из программы - сразу к покупке
 function tgLink() {
   const c = $('code').value.trim();
   $('tg').href = TG + '?text=' + encodeURIComponent('Здравствуйте! Хочу купить «Сверку актов». Код компьютера: ' + (c || '...'));
@@ -107,7 +109,7 @@ $('f').addEventListener('submit', async (e) => {
 });
 
 // возврат из Робокассы: забираем лицензию по коду компьютера
-if (q.get('oplata') === 'ok' && okCode(code0)) {
+if (back === 'ok' && okCode(code0)) {
   $('paid').hidden = false; $('paid').scrollIntoView();
   let n = 0;
   const tick = async () => {
@@ -123,7 +125,7 @@ if (q.get('oplata') === 'ok' && okCode(code0)) {
     else $('paidmsg').innerHTML = 'Оплата получена, но лицензия ещё не готова. Обновите страницу через минуту или <a href="' + $('tg').href + '">напишите в Telegram</a>.';
   };
   tick();
-} else if (q.get('oplata') === 'fail') {
+} else if (back === 'fail') {
   $('msg').className = 'msg bad'; $('msg').textContent = 'Оплата не прошла или отменена. Можно попробовать ещё раз.';
   location.hash = 'kupit';
 }
