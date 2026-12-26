@@ -1,8 +1,8 @@
 {
- "version": "0.4",
- "date": "2026-12-05",
- "size": 253329249,
- "sha256": "af0f35e8fe58ff1bf9c3bce689d7ffff3899a5f27884d6eed9604ff65b923d3b",
- "url": "https://github.com/avtomatizaciya/sverka-aktov/releases/download/v0.4/Sverka-Aktov-Setup.exe",
+ "version": "0.4.1",
+ "date": "2026-12-26",
+ "size": 253329449,
+ "sha256": "46d71549948c32d7a5414e3dca8a5c40bb5f8b6a5cdc28adbb785a7503f1f216",
+ "url": "https://github.com/avtomatizaciya/sverka-aktov/releases/download/v0.4.1/Sverka-Aktov-Setup.exe",
  "notes": []
 }
