@@ -21,6 +21,40 @@
 <button class="play" type="button">Посмотреть в работе, 20 секунд</button><button class="big" type="button">На весь экран</button></div>
 <p class="note">Это настоящее окно программы. Фирмы, документы и суммы на снимках вымышлены. Чтение скана в ролике сокращено.</p>
 </div></section>
+<!-- installer-check:start -->
+<details id="installer-check" class="wrap" style="margin:18px auto;padding:14px 20px;border:1px solid #8698aa66;border-radius:14px;box-sizing:border-box;width:min(94%,960px);line-height:1.55">
+<summary style="cursor:pointer;font-weight:650">Как проверить установщик</summary>
+<p>Выберите скачанный файл. Браузер вычислит его контрольную сумму SHA-256 на вашем компьютере. Сам файл никуда не отправляется.</p>
+<iframe title="Выбрать установщик" referrerpolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" loading="lazy" style="display:block;border:0;width:100%;height:202px" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ru&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27;; style-src &#x27;unsafe-inline&#x27;; form-action &#x27;none&#x27;; base-uri &#x27;none&#x27;&quot;&gt;
+&lt;style&gt;body{margin:0;font:16px/1.35 system-ui;color:#152e43;background:#f3f7fa;padding:12px;border-radius:12px}button{font:inherit;background:#105369;color:white;border:0;border-radius:9px;padding:10px 15px;cursor:pointer}output{display:block;font:14px/1.35 monospace;overflow-wrap:anywhere;margin:10px 0}a{color:#075e86;font-weight:600}a:not([href]){color:#53677a}&lt;/style&gt;
+&lt;button type=&quot;button&quot;&gt;Выбрать установщик&lt;/button&gt;
+&lt;input hidden type=&quot;file&quot; accept=&quot;.exe&quot; aria-label=&quot;Выбрать установщик&quot;&gt;
+&lt;output aria-live=&quot;polite&quot;&gt;&lt;/output&gt;
+&lt;a target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;Открыть VirusTotal по SHA-256&lt;/a&gt;
+&lt;script&gt;
+const input=document.querySelector(&#x27;input&#x27;),out=document.querySelector(&#x27;output&#x27;),link=document.querySelector(&#x27;a&#x27;);
+let request=0;
+function reset(){request++;link.removeAttribute(&#x27;href&#x27;);out.textContent=&#x27;&#x27;;}
+document.querySelector(&#x27;button&#x27;).onclick=()=&gt;{reset();input.value=&#x27;&#x27;;input.click()};
+input.onchange=async()=&gt;{
+ reset();
+ const f=input.files[0],ticket=request;
+ if(!f)return;
+ if(!/\.exe$/i.test(f.name)||!f.size||f.size&gt;650*1024*1024){out.textContent=&#x27;EXE · 1 B – 650 MB&#x27;;return}
+ out.textContent=&#x27;SHA-256 …&#x27;;
+ try{
+  const sum=await crypto.subtle.digest(&#x27;SHA-256&#x27;,await f.arrayBuffer());
+  if(ticket!==request)return;
+  const hex=Array.from(new Uint8Array(sum),n=&gt;n.toString(16).padStart(2,&#x27;0&#x27;)).join(&#x27;&#x27;);
+  out.textContent=hex;
+  link.href=&#x27;https://www.virustotal.com/gui/file/&#x27;+hex;
+ }catch(e){if(ticket===request)out.textContent=&#x27;SHA-256 ⚠&#x27;;}
+};
+&lt;/script&gt;&lt;/html&gt;"></iframe>
+<p>Если файл уже проверяли, вы увидите отчёт. Отсутствие отчёта не означает, что файл безопасен.</p>
+</details>
+<!-- installer-check:end -->
 
 <section class="f" id="chto"><div class="wrap"><div class="head"><h2>Скан превращается в строки, которые можно проверить</h2>
 <p>Дата, номер, документ и сумма разложены по таблице. Программа складывает строки и сверяет с итогами этого же акта. Отметка «суммы сходятся» значит, что скан прочитан без потерянных сумм.</p></div>
